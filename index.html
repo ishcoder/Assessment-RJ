@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIS Executive Interview Test - Google Sheets & Systems Implementation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #4285f4;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .test-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-left: 4px solid #4285f4;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: #4285f4;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .section-title {
+            background: #4285f4;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .points {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: block;
+            margin: 30px auto;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .evaluation-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .score-summary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-summary h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .total-score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .grade {
+            font-size: 1.3em;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .section-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-score {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4285f4;
+        }
+
+        .section-score h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #e1e8ed;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4285f4, #34a853);
+            transition: width 0.5s ease;
+        }
+
+        .answer-review {
+            margin-top: 30px;
+        }
+
+        .answer-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #34a853;
+        }
+
+        .answer-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .expected-answer {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .expected-answer strong {
+            color: #27ae60;
+        }
+
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #4285f4;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .test-container,
+            .evaluation-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">Time: 00:00</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>MIS Executive Interview Test</h1>
+            <p>Google Sheets & Systems Implementation Focus</p>
+            <p><strong>Instructions:</strong> This test should be completed in 45-60 minutes. Answer all questions thoroughly and provide specific examples where requested.</p>
+        </div>
+
+        <div class="test-container" id="testContainer">
+            <form id="testForm">
+                <!-- Section A: Technical Proficiency -->
+                <div class="section-title">Section A: Technical Proficiency (40 points)</div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">How do you stay updated with new Google Sheets features and formulas?</div>
+                    <textarea name="q1" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Explain the difference between VLOOKUP and INDEX(MATCH). When would you choose one over the other?</div>
+                    <textarea name="q2" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">You have sales data with columns: Date, Product, Region, Salesperson, Amount. Write a formula to find total sales for "North" region where amount is above ₹50,000.</div>
+                    <textarea name="q3" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Explain how you would use COUNTIF to identify duplicates in a column.</div>
+                    <textarea name="q4" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">In Google Sheets, what are some unique features not available in Excel? Name at least 3.</div>
+                    <textarea name="q5" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Write an IF statement that categorizes sales: Below ₹10,000 as "Low", ₹10,000-₹50,000 as "Medium", above ₹50,000 as "High".</div>
+                    <textarea name="q6" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">How would you create a dynamic dropdown list that updates automatically when source data changes?</div>
+                    <textarea name="q7" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Explain ARRAYFORMULA and provide a practical example.</div>
+                    <textarea name="q8" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <!-- Section B: Systems Thinking & Problem Solving -->
+                <div class="section-title">Section B: Systems Thinking & Problem Solving (30 points)</div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <div class="points">(10 points)</div>
+                    </div>
+                    <div class="question-text">A company currently maintains 5 different Excel files for inventory across departments. How would you consolidate this into a single Google Sheets system?</div>
+                    <textarea name="q9" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Your colleague says "This formula isn't working" - walk me through your troubleshooting approach.</div>
+                    <textarea name="q10" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">11</div>
+                        <div class="points">(10 points)</div>
+                    </div>
+                    <div class="question-text">How would you automate a weekly report that pulls data from multiple sheets and emails it to management?</div>
+                    <textarea name="q11" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">12</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Describe a situation where you identified an inefficient process and improved it. What was your approach?</div>
+                    <textarea name="q12" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <!-- Section C: Learning Ability & Adaptability -->
+                <div class="section-title">Section C: Learning Ability & Adaptability (15 points)</div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">13</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Google Sheets just released a new function you've never used. How would you learn it quickly?</div>
+                    <textarea name="q13" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">14</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">Tell me about the last technical skill you learned on your own. How long did it take?</div>
+                    <textarea name="q14" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">15</div>
+                        <div class="points">(5 points)</div>
+                    </div>
+                    <div class="question-text">How would you train a team member who is resistant to switching from Excel to Google Sheets?</div>
+                    <textarea name="q15" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <!-- Section D: Practical Assessment -->
+                <div class="section-title">Section D: Practical Assessment (15 points)</div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">16</div>
+                        <div class="points">(15 points)</div>
+                    </div>
+                    <div class="question-text">Design a basic sales dashboard structure for a small business. List the components and formulas you'd use.</div>
+                    <textarea name="q16" placeholder="Enter your answer here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Test</button>
+            </form>
+        </div>
+
+        <div class="evaluation-container" id="evaluationContainer">
+            <div class="score-summary">
+                <h2>Test Results</h2>
+                <div class="total-score" id="totalScore">0/100</div>
+                <div class="grade" id="grade">Not Evaluated</div>
+            </div>
+
+            <div class="section-scores">
+                <div class="section-score">
+                    <h3>Technical Proficiency</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="techProgress"></div>
+                    </div>
+                    <p><span id="techScore">0</span>/40 points</p>
+                </div>
+                <div class="section-score">
+                    <h3>Systems Thinking</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="systemsProgress"></div>
+                    </div>
+                    <p><span id="systemsScore">0</span>/30 points</p>
+                </div>
+                <div class="section-score">
+                    <h3>Learning Ability</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="learningProgress"></div>
+                    </div>
+                    <p><span id="learningScore">0</span>/15 points</p>
+                </div>
+                <div class="section-score">
+                    <h3>Practical Assessment</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="practicalProgress"></div>
+                    </div>
+                    <p><span id="practicalScore">0</span>/15 points</p>
+                </div>
+            </div>
+
+            <div class="answer-review">
+                <h2>Answer Key & Evaluation</h2>
+                <div id="answerReview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer functionality
+        let startTime = Date.now();
+        
+        function updateTimer() {
+            const elapsed = Date.now() - startTime;
+            const minutes = Math.floor(elapsed / 60000);
+            const seconds = Math.floor((elapsed % 60000) / 1000);
+            document.getElementById('timer').textContent = 
+                `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateTimer, 1000);
+
+        // Expected answers and scoring
+        const expectedAnswers = {
+            q1: {
+                keywords: ['youtube', 'blog', 'google workspace updates', 'specific', 'learning', 'proactive'],
+                expectedText: "Should mention specific resources like Google Workspace Updates blog, YouTube creators, proactive learning approach with examples of recent features learned.",
+                maxPoints: 5
+            },
+            q2: {
+                keywords: ['index', 'match', 'flexible', 'performance', 'vlookup', 'direction'],
+                expectedText: "INDEX(MATCH) is more flexible, can lookup left/right/any direction, better performance for large datasets. VLOOKUP is simpler for basic right-lookup scenarios.",
+                maxPoints: 5
+            },
+            q3: {
+                keywords: ['sumifs', 'north', '50000', 'syntax'],
+                expectedText: "=SUMIFS(E:E, C:C, \"North\", E:E, \">50000\") or using SUMIF with AND conditions",
+                maxPoints: 5
+            },
+            q4: {
+                keywords: ['countif', '>1', 'absolute', 'relative', 'duplicate'],
+                expectedText: "=COUNTIF($A$A, A2)>1 to flag duplicates or creating helper column with COUNTIF to show occurrence count",
+                maxPoints: 5
+            },
+            q5: {
+                keywords: ['googlefinance', 'importrange', 'collaboration', 'query', 'arrayformula', 'forms'],
+                expectedText: "GOOGLEFINANCE for stock data, IMPORTRANGE for cross-sheet data, real-time collaboration, QUERY function, ARRAYFORMULA, Google Forms integration, automatic saving",
+                maxPoints: 5
+            },
+            q6: {
+                keywords: ['if', 'nested', 'ifs', '10000', '50000', 'low', 'medium', 'high'],
+                expectedText: "=IF(A1<10000,\"Low\",IF(A1<=50000,\"Medium\",\"High\")) or =IFS(A1<10000,\"Low\",A1<=50000,\"Medium\",TRUE,\"High\")",
+                maxPoints: 5
+            },
+            q7: {
+                keywords: ['data validation', 'range', 'unique', 'dynamic', 'named ranges'],
+                expectedText: "Use Data Validation with range reference, named ranges for better management, UNIQUE function for dynamic lists, understanding of automatic updates",
+                maxPoints: 5
+            },
+            q8: {
+                keywords: ['arrayformula', 'array', 'efficiency', 'example', 'column', 'operation'],
+                expectedText: "Example: =ARRAYFORMULA(A2:A100 * B2:B100) for multiplying entire columns or =ARRAYFORMULA(IF(A2:A=\"\",\"\",A2:A*1.18)) for applying GST to non-empty cells",
+                maxPoints: 5
+            },
+            q9: {
+                keywords: ['structured', 'assessment', 'importrange', 'consolidation', 'access', 'training', 'backup'],
+                expectedText: "Structured approach with assessment → design → implementation. Mention IMPORTRANGE or consolidation techniques, data validation, access control, training and change management, backup planning",
+                maxPoints: 10
+            },
+            q10: {
+                keywords: ['systematic', 'debugging', 'ref', 'value', 'error', 'step', 'teaching'],
+                expectedText: "Systematic debugging approach, check common errors (#REF, #VALUE, #N/A), step-by-step formula evaluation, patient teaching-oriented response, documentation mindset",
+                maxPoints: 5
+            },
+            q11: {
+                keywords: ['apps script', 'automation', 'schedule', 'trigger', 'email', 'multiple'],
+                expectedText: "Mention Google Apps Script or comprehensive automation strategy, understanding of scheduling and triggers, alternative solutions (add-ons, IMPORTRANGE + pivot), error handling consideration",
+                maxPoints: 10
+            },
+            q12: {
+                keywords: ['specific', 'example', 'problem', 'solution', 'improvement', 'measurable'],
+                expectedText: "Should provide specific example with clear problem identification, solution implementation, and quantifiable improvement results",
+                maxPoints: 5
+            },
+            q13: {
+                keywords: ['structured', 'documentation', 'practice', 'test', 'resource'],
+                expectedText: "Structured learning approach using multiple resources (documentation, videos, forums), hands-on practice, creating test scenarios, knowledge sharing intention",
+                maxPoints: 5
+            },
+            q14: {
+                keywords: ['recent', 'relevant', 'timeline', 'self-motivation', 'application'],
+                expectedText: "Recent, relevant skill with clear timeline, evidence of self-motivation, time management, application of learned skill",
+                maxPoints: 5
+            },
+            q15: {
+                keywords: ['empathy', 'benefits', 'gradual', 'hands-on', 'support'],
+                expectedText: "Empathetic approach with structured plan, highlighting benefits relevant to their work, gradual transition, hands-on training preference, follow-up support",
+                maxPoints: 5
+            },
+            q16: {
+                keywords: ['metrics', 'pivot', 'charts', 'dynamic', 'organization', 'user-friendly'],
+                expectedText: "Key metrics identification (total sales, growth, top products), use of pivot tables/charts, dynamic date ranges, clean data organization, user-friendly design thinking",
+                maxPoints: 15
+            }
+        };
+
+        // Scoring function
+        function scoreAnswer(questionId, answer) {
+            const expected = expectedAnswers[questionId];
+            if (!expected || !answer.trim()) return 0;
+
+            const answerLower = answer.toLowerCase();
+            let matchedKeywords = 0;
+            
+            expected.keywords.forEach(keyword => {
+                if (answerLower.includes(keyword.toLowerCase())) {
+                    matchedKeywords++;
+                }
+            });
+
+            const keywordRatio = matchedKeywords / expected.keywords.length;
+            const lengthFactor = Math.min(answer.length / 100, 1); // Bonus for detailed answers
+            
+            let score = expected.maxPoints * keywordRatio * 0.8 + expected.maxPoints * lengthFactor * 0.2;
+            return Math.min(Math.round(score), expected.maxPoints);
+        }
+
+        // Form submission handler
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const answers = {};
+            
+            for (let [key, value] of formData.entries()) {
+                answers[key] = value;
+            }
+
+            // Calculate scores
+            let techScore = 0;
+            let systemsScore = 0;
+            let learningScore = 0;
+            let practicalScore = 0;
+
+            // Technical Proficiency (Q1-Q8)
+            for (let i = 1; i <= 8; i++) {
+                techScore += scoreAnswer(`q${i}`, answers[`q${i}`] || '');
+            }
+
+            // Systems Thinking (Q9-Q12)
+            for (let i = 9; i <= 12; i++) {
+                systemsScore += scoreAnswer(`q${i}`, answers[`q${i}`] || '');
+            }
+
+            // Learning Ability (Q13-Q15)
+            for (let i = 13; i <= 15; i++) {
+                learningScore += scoreAnswer(`q${i}`, answers[`q${i}`] || '');
+            }
+
+            // Practical Assessment (Q16)
+            practicalScore = scoreAnswer('q16', answers['q16'] || '');
+
+            const totalScore = techScore + systemsScore + learningScore + practicalScore;
+
+            // Determine grade
+            let grade = '';
+            if (totalScore >= 90) grade = 'Exceptional - Ready for senior/lead roles';
+            else if (totalScore >= 75) grade = 'Strong - Excellent hire, ready to contribute immediately';
+            else if (totalScore >= 60) grade = 'Qualified - Good candidate, may need minimal training';
+            else if (totalScore >= 50) grade = 'Acceptable - Meets basic requirements, needs development';
+            else grade = 'Not Recommended - Significant skill gaps';
+
+            // Update UI
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('evaluationContainer').style.display = 'block';
+            
+            document.getElementById('totalScore').textContent = `${totalScore}/100`;
+            document.getElementById('grade').textContent = grade;
+            
+            document.getElementById('techScore').textContent = techScore;
+            document.getElementById('systemsScore').textContent = systemsScore;
+            document.getElementById('learningScore').textContent = learningScore;
+            document.getElementById('practicalScore').textContent = practicalScore;
+
+            // Update progress bars
+            document.getElementById('techProgress').style.width = `${(techScore/40)*100}%`;
+            document.getElementById('systemsProgress').style.width = `${(systemsScore/30)*100}%`;
+            document.getElementById('learningProgress').style.width = `${(learningScore/15)*100}%`;
+            document.getElementById('practicalProgress').style.width = `${(practicalScore/15)*100}%`;
+
+            // Generate answer review
+            let reviewHTML = '';
+            for (let i = 1; i <= 16; i++) {
+                const qId = `q${i}`;
+                const userAnswer = answers[qId] || 'No answer provided';
+                const score = scoreAnswer(qId, userAnswer);
+                const expected = expectedAnswers[qId];
+                
+                reviewHTML += `
+                    <div class="answer-item">
+                        <h4>Question ${i} (${score}/${expected.maxPoints} points)</h4>
+                        <p><strong>Your Answer:</strong> ${userAnswer}</p>
+                        <div class="expected-answer">
+                            <strong>Expected Answer:</strong> ${expected.expectedText}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('answerReview').innerHTML = reviewHTML;
+
+            // Scroll to results
+            document.getElementById('evaluationContainer').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
